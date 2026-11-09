@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repo Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                <h1>GitHub Repo Analyzer</h1>
+            </div>
+            <p class="subtitle">Analyze any GitHub repository for security, best practices, code quality, and more.</p>
+        </header>
+
+        <main>
+            <form id="analyze-form">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="repo-url"
+                        placeholder="Enter GitHub repo URL (e.g., https://github.com/owner/repo)"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" id="analyze-btn">
+                        <span class="btn-text">Analyze</span>
+                        <span class="btn-loading" hidden>
+                            <span class="spinner"></span>
+                            Analyzing...
+                        </span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="error-message" class="error" hidden></div>
+
+            <div id="results" hidden>
+                <section class="score-hero">
+                    <div class="score-circle" id="score-circle">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="score-bg" cx="60" cy="60" r="52" />
+                            <circle class="score-ring" id="score-ring" cx="60" cy="60" r="52" />
+                        </svg>
+                        <div class="score-value">
+                            <span id="overall-score">0</span>
+                            <span class="score-max">/10</span>
+                        </div>
+                    </div>
+                    <div class="score-meta">
+                        <h2 id="repo-name"></h2>
+                        <p id="score-label" class="score-label"></p>
+                        <p id="total-findings" class="findings-count"></p>
+                        <div id="languages" class="languages"></div>
+                    </div>
+                </section>
+
+                <section class="categories" id="categories"></section>
+
+                <section class="prompt-recommendations" id="prompt-recommendations" hidden>
+                    <div class="prompt-recommendations-header">
+                        <h3>📋 All Prompt Recommendations</h3>
+                        <button id="copy-all-btn" class="copy-btn" title="Copy all recommendations">
+                            <span class="copy-icon">📄</span>
+                            <span class="copy-label">Copy All</span>
+                        </button>
+                    </div>
+                    <p class="prompt-recommendations-subtitle">Copy and paste these into your code editor to fix all findings:</p>
+                    <ol id="recommendations-list" class="recommendations-list"></ol>
+                    <div id="copy-success" class="copy-success" hidden>✓ Copied to clipboard!</div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>GitHub Repo Analyzer &mdash; Analyze repos for best practices, security, and code quality.</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
